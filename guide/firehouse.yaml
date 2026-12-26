@@ -1,0 +1,29 @@
+# this repository's own branding. firehouse guide says how to choose what
+# goes here, and firehouse build draws what it says.
+
+# whose style it is. janearc is the one that has a closing picture so far.
+house: janearc
+
+# the title on the banner, spelled as it should be read.
+name: {{printf "%q" .Name}}
+
+# one or two short lines, each broken where it should break.
+tagline:
+  - what it is for, in a few words
+
+# what it is made of or about, as [go, yaml]. they go up in capitals.
+tags: []
+
+# the picture behind the words: a slayer set, as .yaml or packed as .yaz,
+# or a .png that is already drawn.
+scene: {{.Scene}}
+
+# which of the set's cameras to draw. it is banner when left out.
+camera: {{.Camera}}
+
+# the picture firehouse writes. the closing picture goes beside it.
+banner: {{.Banner}}
+
+# lettering of your own, an svg laid over the scene in place of the
+# house's. most repositories leave it out.
+# lettering: {{.Lettering}}

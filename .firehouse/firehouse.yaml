@@ -1,0 +1,9 @@
+# firehouse's own branding, made by firehouse.
+house: janearc
+name: firehouse
+tagline: [brand is onder controle]
+tags: [go, branding, slayer, game]
+# drawn already, by slayer. a build only lays the words over it.
+scene: doc/assets/scene.png
+lettering: doc/assets/banner.svg
+banner: doc/assets/banner.png

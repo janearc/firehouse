@@ -1,0 +1,91 @@
+<article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 tabindex="-1" class="heading-element" dir="auto">puzzlemouth</h1><a id="user-content-puzzlemouth" class="anchor" aria-label="Permalink: puzzlemouth" href="#puzzlemouth"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a target="_blank" rel="noopener noreferrer" href="/janearc/puzzlemouth/blob/main/doc/assets/banner.png"><img src="/janearc/puzzlemouth/raw/main/doc/assets/banner.png" alt="puzzlemouth: do what you're told. agents: provenance, verbs, help, compliance." style="max-width: 100%;"></a></p>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">what is a.. what?</h2><a id="user-content-what-is-a-what" class="anchor" aria-label="Permalink: what is a.. what?" href="#what-is-a-what"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">do you ever feel like you're talking to an agent and you don't understand what
+it's saying? yeah, me too. it feels like sometimes i'm reading five or six
+sentences of something trying to solve a riddle. at one point i called one of
+them 'puzzlemouth' in exasperation and i decided i wanted to call this
+package, which i'd been thinking about for a while, <em>puzzlemouth.</em> that is
+ironically a bit long for me to be typing, so we just call it <code>pzm</code>
+internally.</p>
+<div class="markdown-heading" dir="auto"><h3 tabindex="-1" class="heading-element" dir="auto">but what does it do</h3><a id="user-content-but-what-does-it-do" class="anchor" aria-label="Permalink: but what does it do" href="#but-what-does-it-do"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">so primarily pzm adds a bunch of things that i want all my applications to
+include:</p>
+<ul dir="auto">
+<li>support for <code>game</code> style config files</li>
+<li>support for uber-style mocks</li>
+<li>support for assistive reading devices</li>
+</ul>
+<p dir="auto">improved documentation:</p>
+<ul dir="auto">
+<li>
+<p dir="auto">support for <code>visualdocs</code>, which is a nice little wrapper for docs that let
+you specify "pages" with code examples for everything in a package</p>
+</li>
+<li>
+<p dir="auto">support for <code>--long-args</code> and <code>-sh -or -t -args</code> with rendered help for each</p>
+</li>
+<li>
+<p dir="auto">one <code>--agent-help</code> page (also accepts the old spelling <code>--help-claude</code>) so agents can
+understand the tool they're working with</p>
+</li>
+<li>
+<p dir="auto">provenance (who built this)</p>
+</li>
+<li>
+<p dir="auto">versioning (what build is this)</p>
+</li>
+</ul>
+<p dir="auto">and, importantly, these aren't optional; saying there is "support" implies you
+can just build stuff without these. because i require all tooling on my
+machine to include pzm, all tooling on my machine has these features from the
+start. the rest is managed by <code>game</code> and vetted by <code>shuriken</code> and <code>okapi</code>.</p>
+<p dir="auto">this means that all tooling and products i build meet a minimum bar for the
+functions i want in code quality and functionality, without having to ask an
+agent to go back and <em>please, yes, i do mean add that before you push to main,
+yes, i know, please do add that, thanks, i know, okay thanks, yes please do
+add that,</em> and so on. it's fine.</p>
+<div class="markdown-heading" dir="auto"><h2 tabindex="-1" class="heading-element" dir="auto">details, very briefly</h2><a id="user-content-details-very-briefly" class="anchor" aria-label="Permalink: details, very briefly" href="#details-very-briefly"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">puzzlemouth (pzm) is a go library for command-line tools. a tool declares its
+verbs once, with facts and flags. pzm parses the call, runs it, explains it.</p>
+<div class="highlight highlight-source-go notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="facts := verb.NewFacts(verb.WritesNothing, verb.LeavesAlone,
+	verb.ThisMachine, verb.NoOne, verb.Light)
+tool := pzm.New(&quot;hi&quot;, &quot;says hello&quot;, pzm.Build(build), pzm.Built(built),
+	pzm.Who(who), pzm.Sessions(sids))
+tool.Verb(&quot;hello&quot;, verb.NoShort, &quot;says hello&quot;, page, &quot;Example_hello&quot;, facts, hello,
+	pzm.Switch(&quot;loud&quot;, 'l', &quot;says it louder&quot;))
+os.Exit(tool.Run(os.Args[1:], os.Stdout, os.Stderr))"><pre><span class="pl-s1">facts</span> <span class="pl-c1">:=</span> <span class="pl-s1">verb</span>.<span class="pl-c1">NewFacts</span>(<span class="pl-s1">verb</span>.<span class="pl-c1">WritesNothing</span>, <span class="pl-s1">verb</span>.<span class="pl-c1">LeavesAlone</span>,
+	<span class="pl-s1">verb</span>.<span class="pl-c1">ThisMachine</span>, <span class="pl-s1">verb</span>.<span class="pl-c1">NoOne</span>, <span class="pl-s1">verb</span>.<span class="pl-c1">Light</span>)
+<span class="pl-s1">tool</span> <span class="pl-c1">:=</span> <span class="pl-s1">pzm</span>.<span class="pl-c1">New</span>(<span class="pl-s">"hi"</span>, <span class="pl-s">"says hello"</span>, <span class="pl-s1">pzm</span>.<span class="pl-c1">Build</span>(<span class="pl-s1">build</span>), <span class="pl-s1">pzm</span>.<span class="pl-c1">Built</span>(<span class="pl-s1">built</span>),
+	<span class="pl-s1">pzm</span>.<span class="pl-c1">Who</span>(<span class="pl-s1">who</span>), <span class="pl-s1">pzm</span>.<span class="pl-c1">Sessions</span>(<span class="pl-s1">sids</span>))
+<span class="pl-s1">tool</span>.<span class="pl-c1">Verb</span>(<span class="pl-s">"hello"</span>, <span class="pl-s1">verb</span>.<span class="pl-c1">NoShort</span>, <span class="pl-s">"says hello"</span>, <span class="pl-s1">page</span>, <span class="pl-s">"Example_hello"</span>, <span class="pl-s1">facts</span>, <span class="pl-s1">hello</span>,
+	<span class="pl-s1">pzm</span>.<span class="pl-c1">Switch</span>(<span class="pl-s">"loud"</span>, <span class="pl-s">'l'</span>, <span class="pl-s">"says it louder"</span>))
+<span class="pl-s1">os</span>.<span class="pl-c1">Exit</span>(<span class="pl-s1">tool</span>.<span class="pl-c1">Run</span>(<span class="pl-s1">os</span>.<span class="pl-c1">Args</span>[<span class="pl-c1">1</span>:], <span class="pl-s1">os</span>.<span class="pl-c1">Stdout</span>, <span class="pl-s1">os</span>.<span class="pl-c1">Stderr</span>))</pre></div>
+<p dir="auto">every tool gets <code>--help</code>, <code>--agent-help</code>, <code>--age</code> and <code>--who</code>. every verb
+that writes gets <code>--dry-run</code>, and its example must pass that flag to some
+call. pzm refuses a tool declared wrong. cobra parses underneath, hidden.</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="doc/why.md      what each part is for, and the API in brief
+doc/verbs.md    the design: what a verb declares, what pzm gives
+doc/facts.md    what a verb does to the machine, and --dry-run
+doc/flags.md    flag kinds, argument order and refused declarations
+doc/bare.md     what a tool does when called with nothing after it
+doc/settings.md pzm's own file, ~/.config/pzm/config; never a tool's
+doc/testing.md  mocks, unit isolation and native integration checks
+doc/share.md    CPU pacing and measured enforcement for heavy verbs
+doc/yaml.md     YAML input and bundled JSON Schema
+doc/output.md   structured records, exact payloads and assistive modes
+doc/services.md daemon lifecycle and local control commands"><pre class="notranslate"><code>doc/why.md      what each part is for, and the API in brief
+doc/verbs.md    the design: what a verb declares, what pzm gives
+doc/facts.md    what a verb does to the machine, and --dry-run
+doc/flags.md    flag kinds, argument order and refused declarations
+doc/bare.md     what a tool does when called with nothing after it
+doc/settings.md pzm's own file, ~/.config/pzm/config; never a tool's
+doc/testing.md  mocks, unit isolation and native integration checks
+doc/share.md    CPU pacing and measured enforcement for heavy verbs
+doc/yaml.md     YAML input and bundled JSON Schema
+doc/output.md   structured records, exact payloads and assistive modes
+doc/services.md daemon lifecycle and local control commands
+</code></pre></div>
+<p dir="auto">Existing consumers can find the API changes and their replacements in the
+<a href="/janearc/puzzlemouth/blob/main/doc/migrating-rc-v0.1.5.md">RC migration guide</a>.</p>
+</article>

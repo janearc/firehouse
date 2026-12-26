@@ -1,0 +1,5 @@
+# vim: set filetype=game:
+
+allow README.md rows
+# firehouse marks the banner and the closing picture with html comments.
+allow README.md exclaim

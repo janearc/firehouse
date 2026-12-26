@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8"><title>{{.Site.Name}} on github, previewed</title>
+<style>
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:#1b1236;color:#dcd6e6;font:13px -apple-system,sans-serif}
+nav{display:flex;gap:6px;align-items:center;padding:8px 12px}
+nav b{color:#f8cdfc;margin-right:auto}
+button{font:inherit;color:inherit;background:none;border:1px solid #dcd6e655;border-radius:6px;padding:4px 10px}
+button[aria-pressed=true]{background:#5fe3f7;color:#1b1236}
+main{flex:1;min-height:0;text-align:center}
+iframe{border:0;height:100%;width:100%}
+.phone iframe{width:390px}
+</style>
+<nav><b>firehouse: {{.Site.Owner}}/{{.Site.Name}}, before it is on github</b>
+{{range .Themes}}<button data-theme="{{.Name}}">{{.Says}}</button>{{end}}
+<button data-phone>phone</button></nav>
+<main>{{range .Themes}}<iframe hidden title="{{.Says}}" data-theme="{{.Name}}" style="color-scheme:{{.Scheme}}" srcdoc="{{.Page}}"></iframe>{{end}}</main>
+<script>
+const all = q => document.querySelectorAll(q), phone = document.querySelector("[data-phone]")
+const show = name => {
+  all("iframe").forEach(f => f.hidden = f.dataset.theme != name)
+  all("button[data-theme]").forEach(b => b.setAttribute("aria-pressed", b.dataset.theme == name))
+}
+all("button[data-theme]").forEach(b => b.onclick = () => show(b.dataset.theme))
+phone.onclick = () => phone.setAttribute("aria-pressed", document.querySelector("main").classList.toggle("phone"))
+show("dark")
+</script>

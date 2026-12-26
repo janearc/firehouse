@@ -1,0 +1,69 @@
+# a fishing boat coming in at dusk with its lamps lit. it draws as it
+# stands, and it only holds the place: put your own idea here.
+#
+# places are [east, north, up] in metres, and the camera looks north, so
+# east is to the right. the words cover the left of the picture. the camera
+# therefore aims to the left of the boat, and the boat falls on the right.
+#
+# source says where a number came from. eye is one chosen by looking.
+"$schema": https://github.com/janearc/slayer/schemas/ecosystem-v2.json
+scene:
+  name: a boat coming in at dusk
+  # space is a set with no landscape under it, only what is written here.
+  setting: space
+  light: none
+  # wide is how much the lens takes in, in degrees. less of it is closer.
+  film: {width: 2000, height: 800, rays: 4, wide: 46.2, exposure: 1}
+
+  # real things, by kind. slayer list kinds names every kind there is. the
+  # seed picks one of its sort: another seed is another boat.
+  set:
+    things:
+      boat:
+        kind: fishing-boat
+        seed: 7
+        heading: {value: 250, unit: deg}
+        position:
+          east: {value: 0, unit: m}
+          north: {value: 0, unit: m}
+          up: {value: 0, unit: m}
+
+  # firehouse draws the camera named banner.
+  cameras:
+    banner:
+      title: from the water, with the boat on the right
+      location: {at: [-12.5, -60, 3.2]}
+      orientation: {look_at: [-12.5, 0, 5.5]}
+
+  world:
+    unit: 1
+    # colours are red, green and blue in linear light, from 0 to 1.
+    materials:
+      water: {colour: {srgb_linear: [0.012, 0.085, 0.16]}, source: eye}
+    boxes:
+      sea:
+        material: water
+        middle: [0, 900, -0.5]
+        size: [4000, 2000, 1]
+        source: eye
+    # three suns: one to see by, one to soften it, and one from behind that
+    # draws a cool edge. toward points from the scene to the sun.
+    suns:
+      key:
+        toward: [-0.45, -1.0, 0.75]
+        colour: {srgb_linear: [2.7, 2.45, 2.55]}
+        source: eye
+      fill:
+        toward: [0.6, -1.0, 0.1]
+        colour: {srgb_linear: [0.8, 0.75, 1.1]}
+        source: eye
+      rim:
+        toward: [0.7, 0.45, 0.65]
+        colour: {srgb_linear: [0.6, 2.0, 2.4]}
+        source: eye
+    # the house's purple dusk.
+    sky:
+      horizon: {srgb_linear: [0.105, 0.040, 0.19]}
+      zenith: {srgb_linear: [0.020, 0.012, 0.075]}
+      ground: {srgb_linear: [0.012, 0.075, 0.17]}
+      source: eye

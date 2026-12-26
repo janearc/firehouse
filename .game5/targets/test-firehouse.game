@@ -1,0 +1,2 @@
+# firehouse checks its own branding, as every repository it brands does.
+test-firehouse . :: go run ./cmd/firehouse check

@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><base href="{{.Base}}">
+<style>{{.Markdown}}</style>
+<style>
+:root{color-scheme:{{.Theme.Scheme}};--bg:{{.Theme.Back}};--fg:{{.Theme.Text}};--dim:{{.Theme.Dim}};--line:{{.Theme.Line}};--soft:{{.Theme.Soft}}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+.markdown-body{background:none;color:var(--fg)}
+.top{height:100px;border-bottom:1px solid var(--line);padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.top span+span{margin-left:22px}.top .on{font-weight:600;border-bottom:2px solid #f78166;padding-bottom:13px}
+.wide{max-width:1280px;margin:auto;padding:0 32px}
+.name{display:flex;align-items:center;gap:8px;height:69px;border-bottom:1px solid var(--line);font-size:20px;font-weight:600}
+.pill{border:1px solid var(--line);border-radius:2em;padding:0 7px;font-size:12px;font-weight:500;color:var(--dim)}
+.cols{display:flex;gap:40px;margin-top:24px}
+.cols>section{flex:1;min-width:0}.cols>aside{width:272px}
+.box{border:1px solid var(--line);border-radius:6px;margin-bottom:16px}
+.files div{display:flex;height:41px;align-items:center;padding:0 16px;border-top:1px solid var(--line)}
+.files div:first-child{height:53px;border:0;background:var(--soft);border-radius:6px 6px 0 0;font-weight:600}
+.files span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.files span+span{flex:1.6;color:var(--dim)}
+.tab{height:48px;border-bottom:1px solid var(--line);padding:13px 16px;font-weight:600}
+.readme{padding:32px;overflow:auto}
+aside h2{font-size:16px;margin:0 0 16px}aside p{font-size:16px;margin:0 0 16px}
+.topic{display:inline-block;background:var(--soft);border-radius:2em;padding:2px 10px;font-size:12px;margin:0 4px 6px 0}
+.profile .readme{padding:24px}.profile .markdown-body{font-size:14px}
+.file{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;margin-bottom:16px}
+.org{padding:0 16px}.org .head{height:181px;padding:24px 0;display:flex;gap:24px}
+.org .face{width:100px;height:100px;border-radius:6px;background:var(--soft)}
+.org h1{font-size:24px;margin:0}.org .cols{gap:48px;margin-top:40px;padding:0 0 0 0}.org .cols>aside{width:288px}
+.org .cols>section{flex:0 0 896px}
+.user .cols{gap:24px;flex-direction:row-reverse;margin-top:40px}.user .cols>aside{width:296px}
+.user .face{width:296px;height:296px;border-radius:50%;background:var(--soft)}
+.pins{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pins i{height:106px;border:1px solid var(--line);border-radius:6px}
+@media(max-width:767px){.wide{padding:0 16px}.cols,.user .cols{flex-direction:column}.cols>aside,.org .cols>aside,.user .cols>aside{width:auto}.org .cols>section{flex:auto}.files span+span{display:none}.pins{grid-template-columns:1fr}.top span+span{margin-left:12px}.user .face{width:64px;height:64px}}
+</style>
+<div class="top"><div>{{.Site.Owner}}{{if eq .Site.Kind "repo"}} / <b>{{.Site.Name}}</b>{{end}}</div>
+<div>{{if eq .Site.Kind "repo"}}<span class="on">Code</span><span>Issues</span><span>Pull requests</span>{{else}}<span class="on">Overview</span><span>Repositories</span><span>Projects</span>{{end}}</div></div>
+{{if eq .Site.Kind "repo"}}<div class="wide"><div class="name">{{.Site.Name}} <span class="pill">Public</span></div>
+<div class="cols"><section>
+<div class="box files"><div>{{.Site.Owner}}</div>{{range .Site.Files}}<div><span>{{.Name}}</span><span>{{.Says}}</span></div>{{end}}</div>
+<div class="box"><div class="tab">README</div><div class="readme"><article class="markdown-body">{{.Body}}</article></div></div>
+</section><aside><h2>About</h2><p>{{.Site.About}}</p>{{range .Site.Topics}}<span class="topic">{{.}}</span>{{end}}</aside></div></div>
+{{else}}<div class="wide profile {{.Site.Kind}}">{{if eq .Site.Kind "org"}}<div class="head"><div class="face"></div><h1>{{.Site.Owner}}</h1></div>{{end}}
+<div class="cols"><section><div class="box readme"><div class="file">{{if eq .Site.Kind "org"}}README.md{{else}}{{.Site.Owner}} / README.md{{end}}</div><article class="markdown-body">{{.Body}}</article></div>
+<div class="pins"><i></i><i></i><i></i><i></i></div></section>
+<aside>{{if eq .Site.Kind "user"}}<div class="face"></div><h1>{{.Site.Owner}}</h1>{{end}}</aside></div></div>{{end}}
