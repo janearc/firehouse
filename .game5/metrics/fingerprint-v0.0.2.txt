@@ -1,0 +1,22 @@
+fingerprint 2
+commit df0170ba4df06a41b728d9c112f5dbfa9ebdd285
+tree 49a7d27737258762d264160b4ca38a6844a68226
+dirty false
+package brand code 362 tests 371 statements 84 covered 84 coverage 100.0 declared 13 packages-passed 1
+package closing code 46 tests 81 statements 5 covered 5 coverage 100.0 declared 3 packages-passed 1
+package cmd/firehouse code 471 tests 533 statements 156 covered 122 coverage 78.2 declared 12 packages-passed 1
+package guide code 110 tests 273 statements 15 covered 13 coverage 86.7 declared 7 packages-passed 1
+package icon code 21 tests 54 statements 1 covered 1 coverage 100.0 declared 2 packages-passed 1
+package preview code 310 tests 247 statements 104 covered 96 coverage 92.3 declared 7 packages-passed 1
+package works code 425 tests 561 statements 186 covered 171 coverage 91.9 declared 13 packages-passed 1
+total code 1745 tests 2120 statements 551 covered 492 coverage 89.3 declared 57 packages-passed 7 packages 7
+sha256 950e6709b587e6d9d9ae0ed4bada04e9bf4589eae6b5178e2f19fc960238785f
+
+unhashed
+timing brand (cached)
+timing closing (cached)
+timing cmd/firehouse (cached)
+timing guide (cached)
+timing icon (cached)
+timing preview (cached)
+timing works (cached)

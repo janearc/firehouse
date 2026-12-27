@@ -9,6 +9,7 @@ package preview
 import (
 	"bytes"
 	"embed"
+	"encoding/base64"
 	"html/template"
 	"net/url"
 )
@@ -43,6 +44,7 @@ type Site struct {
 	Topics []string
 	Files  []Entry
 	Dir    string // where the readme is, absolute, for its pictures
+	Face   []byte // the account's icon, a PNG, or nothing
 	Readme []byte
 }
 
@@ -68,6 +70,15 @@ type framed struct {
 	Page string
 }
 
+// face is an icon as an address a page can hold, or nothing.
+func face(icon []byte) template.URL {
+	if len(icon) == 0 {
+		return ""
+	}
+	return template.URL("data:image/png;base64," +
+		base64.StdEncoding.EncodeToString(icon))
+}
+
 // Page is the whole preview, one page of HTML that needs nothing else but
 // the readme's pictures.
 func Page(site Site) ([]byte, error) {
@@ -89,6 +100,7 @@ func Page(site Site) ([]byte, error) {
 			"Base":     template.URL(base.String()),
 			"Markdown": template.CSS(css),
 			"Body":     template.HTML(body), // render cleaned it
+			"Face":     face(site.Face),
 		}
 		err = pages.ExecuteTemplate(&page, "github.html", shows)
 		if err != nil {

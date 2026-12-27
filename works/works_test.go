@@ -260,9 +260,11 @@ func TestLookRefuses(t *testing.T) {
 	if _, err := Look(root); err == nil || !strings.Contains(err.Error(), "firehouse guide says") {
 		t.Errorf("of a wrong key it says %v", err)
 	}
-	put(t, root, ".firehouse/firehouse.yaml", strings.Replace(file, "janearc", "slayer-engine", 1))
-	if _, err := Look(root); err != nil {
-		t.Errorf("slayer-engine is refused: %v", err)
+	for _, house := range []string{"slayer-engine", "the-vorrh"} {
+		put(t, root, ".firehouse/firehouse.yaml", strings.Replace(file, "janearc", house, 1))
+		if _, err := Look(root); err != nil {
+			t.Errorf("%s is refused: %v", house, err)
+		}
 	}
 }
 

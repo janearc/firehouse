@@ -17,14 +17,15 @@ const maxTagline = 2
 // Camera is the view drawn when a file names none.
 const Camera = "banner"
 
-// The two accounts there are, each with what its closing picture says. The
+// The three accounts there are, each with what its closing picture says. The
 // words are given as the picture's and not written under it.
 var houses = []House{
 	painted("janearc", "small. practical. miracles."),
 	painted("slayer-engine", "a renderer for your universe."),
+	painted("the-vorrh", "thinking. working. dreaming."),
 }
 
-// painted is a house in the colours both share.
+// painted is a house in the colours they share.
 func painted(name, says string) House {
 	return House{Name: name, SignOff: says,
 		Panel: "#1b1236", Title: "#f8cdfc", Tagline: "#dcd6e6",
@@ -37,8 +38,8 @@ func HouseOf(name string) (House, error) {
 		return h.Name == name
 	})
 	if at < 0 {
-		return House{}, fmt.Errorf("house: %q is not janearc or "+
-			"slayer-engine", name)
+		return House{}, fmt.Errorf("house: %q is not janearc, "+
+			"slayer-engine or the-vorrh", name)
 	}
 	return houses[at], nil
 }

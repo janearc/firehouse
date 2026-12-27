@@ -15,7 +15,7 @@ are committed with the code and go out in a release.
     scene: doc/assets/banner.yaml
     banner: doc/assets/banner.png
 
-- `house` is whose style this is: `janearc` or `slayer-engine`.
+- `house` is whose style this is: `janearc`, `slayer-engine` or `the-vorrh`.
 - `name` is the title, in the case it is written in.
 - `tagline` is one or two lines, broken where they should break.
 - `tags` are lower case here and capitals on the banner.
@@ -97,6 +97,8 @@ Every readme of a house ends on the same slim picture, 2000 by 400 pixels:
   miracles." and "github/janearc"
 - `slayer-engine`: the captain with his pipe, looking up at the stars, "a
   renderer for your universe." and "github/slayer-engine"
+- `the-vorrh`: a lake in a forest, the moon going down behind the hills,
+  "thinking. working. dreaming." and "github/the-vorrh"
 
 It goes beside the banner, as `closing.png`. A repository says where its
 banner is, so it is not asked twice, and one that keeps its pictures in
@@ -108,6 +110,12 @@ version. `build` writes the current one and `check` fails on any other, so a
 release always goes out with the current picture, and an old release keeps the
 one it had. Game carries nothing new.
 
+## The icon
+
+An account's icon is set by hand, on its settings page: github has no other
+way to give it one. `icon/` keeps the ones made for a house, so that the one
+in use can be found, and `preview` shows it on the page of an organization.
+
 ## The ends of the readme
 
 Firehouse writes the top and the bottom of a readme, between markers. It
@@ -117,7 +125,8 @@ no credit and no sign-off is written under it.
 
 ## Not built yet
 
-- The two `.github` repositories, whose files GitHub shows for a whole account:
+- The three `.github` repositories, whose files GitHub shows for a whole
+  account:
   the profile page, and a list of the family read from each `firehouse.yaml`.
 - The seal, moved into puzzlemouth, so that others can use it.
 

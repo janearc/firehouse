@@ -94,3 +94,31 @@ func TestPageRunsNothing(t *testing.T) {
 		}
 	}
 }
+
+// TestFace an organisation is shown with its icon, and one with none keeps the blank
+//
+//	tests: preview.Page
+//	behaviour: an organisation is shown with its icon, and one with none keeps the blank
+//	ft:id=firehouse.face
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=deterministic
+//	ft:objective=none
+//	ft:no-antitest=covered-in-table
+//	added: 2026-12-26
+func TestFace(t *testing.T) {
+	const blank = `<div class="face"></div>`
+	for _, c := range []struct {
+		face []byte
+		want string
+		not  string
+	}{
+		{[]byte("elk"), `src="data:image/png;base64,ZWxr"`, blank},
+		{nil, blank, "data:image/png"},
+	} {
+		page := shown(t, Site{Kind: Org, Owner: "the-vorrh", Face: c.face})
+		if strings.Count(page, c.want) != len(themes) || strings.Contains(page, c.not) {
+			t.Errorf("with %q for a face, %s is not in every theme alone", c.face, c.want)
+		}
+	}
+}

@@ -15,10 +15,14 @@ var janearc []byte
 //go:embed slayer-engine.png
 var slayerEngine []byte
 
+//go:embed the-vorrh.png
+var theVorrh []byte
+
 // pictures is each house's, by its name.
 var pictures = map[string][]byte{
 	"janearc":       janearc,
 	"slayer-engine": slayerEngine,
+	"the-vorrh":     theVorrh,
 }
 
 // file is what a repository's copy is called.

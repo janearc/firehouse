@@ -58,9 +58,9 @@ To have a release refuse old branding, give the repository a game target:
 
 ## What it won't do
 
-It knows two houses, `janearc` and `slayer-engine`, and they are in its code.
-To use it for repositories of your own, fork it: a house is a few lines in
-`brand/read.go` and a closing picture in `closing/`.
+It knows three houses, `janearc`, `slayer-engine` and `the-vorrh`, and they are
+in its code. To use it for repositories of your own, fork it: a house is a few
+lines in `brand/read.go` and a closing picture in `closing/`.
 
 [The design](doc/design.md) says what is in the file, and how firehouse knows
 that something is out of date.

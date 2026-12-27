@@ -1,5 +1,14 @@
 # changelog
 
+## v0.0.2
+
+a third house.
+
+- `house: the-vorrh` is the forest, for the repositories that are about agents
+  and what they remember. its readmes end on a lake with the moon going down
+- the vorrh's icon is kept in `icon/`, and `firehouse preview` shows it on the
+  page of the organization. github takes an icon only from its settings page
+
 ## v0.0.1
 
 the first release.

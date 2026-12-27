@@ -67,3 +67,33 @@ func TestSiteOfRefuses(t *testing.T) {
 		}
 	}
 }
+
+// TestSiteOfFace the vorrh's own page has its icon, and its repositories' pages do not
+//
+//	tests: siteOf
+//	behaviour: the vorrh's own page has its icon, and its repositories' pages do not
+//	ft:id=firehouse.siteofface
+//	ft:role=correctness
+//	ft:inputs=inline
+//	ft:constraints=deterministic
+//	ft:objective=none
+//	ft:no-antitest=covered-in-table
+//	added: 2026-12-26
+func TestSiteOfFace(t *testing.T) {
+	for name, want := range map[string]bool{".github": true, "karl": false} {
+		dir := filepath.Join(t.TempDir(), name)
+		for _, at := range []string{"README.md", "profile/README.md"} {
+			at = filepath.Join(dir, at)
+			if err := os.MkdirAll(filepath.Dir(at), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(at, []byte("hi"), 0o644); err != nil {
+				t.Fatal(err)
+			}
+		}
+		site, err := siteOf(dir, "the-vorrh")
+		if err != nil || (len(site.Face) > 0) != want {
+			t.Errorf("%s: %d bytes of face, %v", name, len(site.Face), err)
+		}
+	}
+}

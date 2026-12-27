@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/janearc/firehouse/brand"
+	"github.com/janearc/firehouse/icon"
 	"github.com/janearc/firehouse/preview"
 	"github.com/janearc/puzzlemouth/pzm"
 )
@@ -74,6 +75,9 @@ func siteOf(dir, owner string) (preview.Site, error) {
 	}
 	if site.Kind == preview.Org && site.Owner == "janearc" {
 		return site, errPerson
+	}
+	if site.Kind == preview.Org {
+		site.Face = icon.Picture(site.Owner)
 	}
 	if site.Kind == preview.Repo {
 		site.Files = listed(dir)

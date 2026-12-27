@@ -39,7 +39,7 @@ aside h2{font-size:16px;margin:0 0 16px}aside p{font-size:16px;margin:0 0 16px}
 <div class="box files"><div>{{.Site.Owner}}</div>{{range .Site.Files}}<div><span>{{.Name}}</span><span>{{.Says}}</span></div>{{end}}</div>
 <div class="box"><div class="tab">README</div><div class="readme"><article class="markdown-body">{{.Body}}</article></div></div>
 </section><aside><h2>About</h2><p>{{.Site.About}}</p>{{range .Site.Topics}}<span class="topic">{{.}}</span>{{end}}</aside></div></div>
-{{else}}<div class="wide profile {{.Site.Kind}}">{{if eq .Site.Kind "org"}}<div class="head"><div class="face"></div><h1>{{.Site.Owner}}</h1></div>{{end}}
+{{else}}<div class="wide profile {{.Site.Kind}}">{{if eq .Site.Kind "org"}}<div class="head">{{if .Face}}<img class="face" alt="" src="{{.Face}}">{{else}}<div class="face"></div>{{end}}<h1>{{.Site.Owner}}</h1></div>{{end}}
 <div class="cols"><section><div class="box readme"><div class="file">{{if eq .Site.Kind "org"}}README.md{{else}}{{.Site.Owner}} / README.md{{end}}</div><article class="markdown-body">{{.Body}}</article></div>
 <div class="pins"><i></i><i></i><i></i><i></i></div></section>
 <aside>{{if eq .Site.Kind "user"}}<div class="face"></div><h1>{{.Site.Owner}}</h1>{{end}}</aside></div></div>{{end}}

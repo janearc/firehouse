@@ -22,7 +22,8 @@ import (
 //	added: 2026-12-23
 func TestPicture(t *testing.T) {
 	var before []byte
-	for _, house := range []string{"janearc", "slayer-engine"} {
+	for _, house := range []string{"janearc", "slayer-engine",
+		"the-vorrh"} {
 		raw, err := Picture(house)
 		if err != nil {
 			t.Fatal(err)
